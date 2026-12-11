@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Eve</title>
+<meta name="claude:search" content="Página de apresentação de um vídeo vertical de 30 segundos, Christmas Eve: uma sala de Natal em pixel art 3D que acorda aos poucos, com lareira, árvore de 88 lâmpadas, neve e um gato dormindo. Tem o player, uma linha do tempo clicável sincronizada com o vídeo, explicação do renderizador feito do zero em Python . Visual noturno e quente, parecido com um editor de código.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* layout: texto à esquerda, o vídeo vertical à direita; depois seções em coluna única */
+:root{
+  --night:#0b0e19; --panel:#121626; --line:#232a42; --ink:#e9e7f1; --mute:#9aa1bb;
+  --ember:#ff9a3c; --bulb:#6fe3d4; --berry:#e0414c;
+  --display:"Pixelify Sans","Courier New",monospace;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--ember)}
+:focus-visible{outline:2px solid var(--bulb);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:56px 0 72px;background:
+  radial-gradient(520px 420px at 82% 38%,rgba(255,154,60,.16),transparent 70%),
+  radial-gradient(420px 360px at 8% 0%,rgba(111,227,212,.07),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:56px;align-items:center}
+.tag{font:500 13px/1 var(--mono);color:var(--bulb);letter-spacing:.04em;margin-bottom:22px}
+.hero h1{font-size:clamp(46px,8vw,88px);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--ember)}
+.lede{margin-top:22px;max-width:46ch;font-size:19px;color:#cfd2e3}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:34px;padding:0;list-style:none}
+.stats li{min-width:0}
+.stats b{display:block;font:700 34px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.stats span{font:400 13px/1.3 var(--mono);color:var(--mute)}
+.phone{width:100%;max-width:420px;justify-self:end}
+.screen{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:27/32;border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(255,154,60,.28),0 0 0 6px #0f1320}
+.screen video{display:block;width:100%;height:100%;object-fit:cover}
+.live{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-family:var(--mono)}
+.live div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.live small{display:block;font-size:11px;color:var(--mute);text-transform:lowercase}
+.live strong{font:500 17px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+.hint{margin-top:10px;font-size:13px;color:var(--mute);text-align:center}
+@media (max-width:860px){
+  .hero{padding-top:36px}
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .phone{justify-self:center}
+}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="tag">30 s · 1080×1280 · com som</p>
+      <h1>Christmas <em>Eve</em></h1>
+      <p class="lede">Uma sala de Natal que acorda no escuro. Cada ponto da imagem e cada nota da caixa de música vêm de código Python, sem foto, sem vídeo, sem modelo 3D.</p>
+      <ul class="stats">
+        <li><b>88</b><span>lâmpadas</span></li>
+        <li><b>160</b><span>flocos</span></li>
+        <li><b>8</b><span>respirações</span></li>
+        <li><b>0</b><span>imagens</span></li>
+      </ul>
+    </div>
+    <div class="phone">
+      <div class="screen">
+        <video id="film" controls playsinline preload="metadata" poster="poster.jpg" src="christmas_eve_sem_codigo.mp4"></video>
+      </div>
+      <div class="live" aria-live="off">
+        <div><small>tempo</small><strong id="lt">0.0s</strong></div>
+        <div><small>bulbs</small><strong id="lb">0/88</strong></div>
+        <div><small>fire</small><strong id="lf">0.0</strong></div>
+        <div><small>♪</small><strong id="ln">--</strong></div>
+      </div>
+      <p class="hint">Toque em play. O painel acima acompanha o vídeo.</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.sec{padding:72px 0;border-top:1px solid var(--line)}
+.kicker{font:500 13px/1 var(--mono);color:var(--ember);margin-bottom:14px}
+.sec h2{font-size:clamp(30px,5vw,46px);max-width:20ch}
+.sec .intro{margin-top:16px;max-width:60ch;color:#cfd2e3}
+</style>
+<style>
+.strip{margin-top:40px;position:relative;height:84px;border-radius:12px;background:var(--panel);border:1px solid var(--line);cursor:pointer;overflow:hidden;touch-action:manipulation}
+.strip svg{position:absolute;inset:0;width:100%;height:100%}
+.strip .ph{position:absolute;top:0;bottom:0;width:2px;background:var(--ember);box-shadow:0 0 12px var(--ember);left:0;pointer-events:none}
+.ruler{display:flex;justify-content:space-between;margin-top:8px;font:400 12px var(--mono);color:var(--mute)}
+.beats{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.beat{all:unset;box-sizing:border-box;display:block;width:100%;height:100%;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:border-color .2s,background .2s}
+.beat:hover{border-color:#3a4468}
+.beat:focus-visible{outline:2px solid var(--bulb)}
+.beat.on{border-color:var(--ember);background:#1b1a26}
+.beat time{font:500 13px var(--mono);color:var(--bulb)}
+.beat h3{font-size:22px;margin:6px 0 6px}
+.beat p{font-size:15px;color:var(--mute);line-height:1.5}
+</style>
+<section class="sec" id="noite">
+  <div class="wrap">
+    <p class="kicker">a história</p>
+    <h2>Sete cenas, sempre na mesma ordem</h2>
+    <p class="intro">Clique numa cena, ou na faixa abaixo, para pular o vídeo até ela. Cada risco da faixa é uma lâmpada acendendo.</p>
+    <div class="strip" id="strip" role="slider" aria-label="Linha do tempo do vídeo" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" tabindex="0">
+      <svg id="stripsvg" viewBox="0 0 1000 84" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="ph" id="ph"></div>
+    </div>
+    <div class="ruler"><span>0 s</span><span>10 s</span><span>20 s</span><span>30 s</span></div>
+    <ul class="beats" id="beats"></ul>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:40px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.steps li::before{content:counter(s,decimal-leading-zero);font:700 14px var(--mono);color:var(--ember)}
+.steps h3{font-size:22px;margin:10px 0 8px}
+.steps p{font-size:15px;color:var(--mute);line-height:1.55}
+.steps code{font:400 13px var(--mono);color:var(--bulb)}
+.notes{margin-top:28px;font-size:15px;color:var(--mute);max-width:64ch}
+</style>
+<section class="sec" id="como">
+  <div class="wrap">
+    <p class="kicker">por dentro</p>
+    <h2>Um renderizador 3D escrito do zero</h2>
+    <p class="intro">São 607 formas simples (caixas, elipsoides e cones) lançadas contra raios de câmera. Nada de placa de vídeo, nada de engine: só numpy e aritmética.</p>
+    <ol class="steps">
+      <li><h3>Raios e formas</h3><p>Cada forma testa só os pontos dentro da sua própria caixa na tela. A árvore, o gato, a poltrona e os 88 bulbos saem dessas três formas.</p></li>
+      <li><h3>Buffer de profundidade</h3><p>Posição, normal, cor e material de cada ponto, calculados uma vez. A cada quadro só o gato é refeito, para respirar.</p></li>
+      <li><h3>Luz de verdade</h3><p>Lareira, janela e estrela são luzes de ponto. As lâmpadas viram brilho que escorre para o que está perto, e a chama é desenhada sobre as toras.</p></li>
+      <li><h3>Pontos, grão e brilho</h3><p>A sala tem 270×320 pontos, cada um um disco de 4×4 pixels. Depois vêm o brilho, a vinheta e o grão. Cerca de 0,04 s por quadro.</p></li>
+    </ol>
+    <p class="notes">O editor embaixo do vídeo é desenhado pelo mesmo programa: lê o próprio arquivo, colore a sintaxe e rola até a função que está acontecendo naquele segundo.</p>
+  </div>
+</section>
+
+<style>
+.sync{margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.sync p{color:#cfd2e3;max-width:52ch}
+.sync p + p{margin-top:14px}
+.big{font:700 clamp(34px,5vw,54px)/1.05 var(--display);color:var(--ink)}
+.big span{color:var(--bulb)}
+@media (max-width:800px){.sync{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="sync">
+  <div class="wrap">
+    <p class="kicker">luz e som</p>
+    <h2>Um relógio só</h2>
+    <div class="sync">
+      <div>
+        <p class="big">88 lâmpadas<br>88 notas<br><span>no mesmo quadro</span></p>
+      </div>
+      <div>
+        <p>A lista de notas em <code>music.py</code> é o único relógio do filme. Cada tempo é arredondado para a grade de quadros de 30 fps, e a mesma lista acende o bulbo e toca a nota.</p>
+        <p>A caixa de música é dada em corda: os intervalos começam em 0,2 s e caem até 0,07 s, por isso a faixa acima fica mais densa à direita. No vídeo final, o primeiro som sai em 3,900 s, no mesmo quadro da primeira lâmpada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:36px 0 56px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+<footer>
+  <div class="wrap">
+    <span>Feito inteiro em Python, sem nenhum arquivo de imagem, vídeo ou modelo 3D.</span>
+    <span>Referência de estilo: o vídeo “christmas eve” de @terrydjo.arts. O código aqui é original.</span>
+  </div>
+</footer>
+
+<script>
+const D = {"B":[3.9,4.1,4.2667,4.4333,4.6333,4.8,4.9667,5.1667,5.3333,5.5,5.6667,5.8333,6.0,6.1667,6.3333,6.5,6.6667,6.8333,6.9667,7.1333,7.3,7.4667,7.6,7.7667,7.9,8.0667,8.2,8.3667,8.5,8.6333,8.8,8.9333,9.0667,9.2,9.3333,9.4667,9.6333,9.7667,9.9,10.0,10.1333,10.2667,10.4,10.5333,10.6667,10.7667,10.9,11.0333,11.1333,11.2667,11.3667,11.5,11.6,11.7333,11.8333,11.9667,12.0667,12.1667,12.2667,12.4,12.5,12.6,12.7,12.8,12.9,13.0,13.1,13.2,13.3,13.4,13.5,13.5667,13.6667,13.7667,13.8333,13.9333,14.0333,14.1,14.2,14.2667,14.3667,14.4333,14.5333,14.6,14.6667,14.7667,14.8333,14.9],"N":[[3.9,"B3"],[4.1,"D4"],[4.267,"G4"],[4.433,"D4"],[4.633,"B4"],[4.8,"G4"],[4.967,"D5"],[5.167,"B4"],[5.333,"B3"],[5.5,"G4"],[5.667,"E4"],[5.833,"B4"],[6.0,"G4"],[6.167,"E5"],[6.333,"B4"],[6.5,"G5"],[6.667,"E4"],[6.833,"G4"],[6.967,"C5"],[7.133,"G4"],[7.3,"E5"],[7.467,"C5"],[7.6,"G5"],[7.767,"E5"],[7.9,"F#4"],[8.067,"D5"],[8.2,"A4"],[8.367,"F#5"],[8.5,"D5"],[8.633,"A5"],[8.8,"F#5"],[8.933,"D6"],[9.067,"G4"],[9.2,"B4"],[9.333,"D5"],[9.467,"B4"],[9.633,"G5"],[9.767,"D5"],[9.9,"B5"],[10.0,"G5"],[10.133,"G4"],[10.267,"E5"],[10.4,"B4"],[10.533,"G5"],[10.667,"E5"],[10.767,"B5"],[10.9,"G5"],[11.033,"E6"],[11.133,"G4"],[11.267,"C5"],[11.367,"E5"],[11.5,"C5"],[11.6,"G5"],[11.733,"E5"],[11.833,"C6"],[11.967,"G5"],[12.067,"A4"],[12.167,"F#5"],[12.267,"D5"],[12.4,"A5"],[12.5,"F#5"],[12.6,"D6"],[12.7,"A5"],[12.8,"F#6"],[12.9,"C5"],[13.0,"E5"],[13.1,"G5"],[13.2,"E5"],[13.3,"C6"],[13.4,"G5"],[13.5,"E6"],[13.567,"C6"],[13.667,"D5"],[13.767,"A5"],[13.833,"F#5"],[13.933,"D6"],[14.033,"A5"],[14.1,"F#6"],[14.2,"D6"],[14.267,"A6"],[14.367,"D5"],[14.433,"G5"],[14.533,"B5"],[14.6,"G5"],[14.667,"D6"],[14.767,"B5"],[14.833,"G6"],[14.9,"D6"],[15.3,"G6"],[15.3,"G5"],[16.5,"B5"],[18.0,"A5"],[18.733,"G5"],[19.5,"E5"],[20.267,"G5"],[21.0,"B5"],[22.5,"C6"],[24.0,"B5"],[24.733,"A5"],[25.5,"A5"],[26.267,"F#5"]],"SNOW":[160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,160,159,159,158,158,157,158,159,160,160,160,159,159,159,159,156,156,157,159,159,159,159,159,159,160,160,160,160,159,159,159,160,159,159,159,157,157,156,158,158,159,159,159,156,156,155,158,158,159,159,158,157,156,158,154,155,154,158,154,150,151,155,158,157,156,156,157,157,158,158,159,159,158,157,157,158,158,157,157,157,158,157,157,157,158,157,156,155,156,156,157,156,157,156,158,159,156,155,155,157,157,157,158,158,156,156,156,156,156,155,155,153,152,153,156,158,159,155,153,152,155,156,154,154,154,157,158,158,154,153,155,156,157,155,157,155,157,157,159,158,159,159,160,160,160,160,159,158,158,158,157,155,156,158,159,158,155,156,156,159,156,155,154,157,156,157,154,155,153,150,150,151,156,157,157,157]};
+const BEATS = [
+  [0,"Escuro","A sala quase preta. Só se adivinham as formas."],
+  [1.8,"A faísca","Uma centelha corre pela guirlanda da árvore."],
+  [3.9,"As lâmpadas","Uma por nota, de 0/88 a 88/88, cada vez mais rápido."],
+  [15.3,"A estrela","Ela acende e soa a nota mais aguda."],
+  [16,"A lareira","O fogo pega e sobe a 1.0. Um tronco estala aos 18,28 s."],
+  [20.5,"A neve","160 flocos pela janela, a luz azul cresce."],
+  [23.5,"O gato","Dorme o filme todo: 8 respirações, uma orelha que se mexe."]
+];
+const fmt = t => t.toFixed(1).replace(".", ",") ;
+const ss = (a,b,x)=>{const u=Math.min(1,Math.max(0,(x-a)/(b-a)));return u*u*(3-2*u)};
+const film = document.getElementById("film");
+
+// faixa da linha do tempo
+(function(){
+  const svg = document.getElementById("stripsvg"), W = 1000, ns = "http://www.w3.org/2000/svg";
+  const add = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; };
+  const X = t => t / 30 * W;
+  add("rect", {x:X(16), y:56, width:X(30)-X(16), height:28, fill:"rgba(255,154,60,.16)"});
+  add("rect", {x:X(20.5), y:0, width:X(30)-X(20.5), height:12, fill:"rgba(111,227,212,.18)"});
+  const cols = ["#ff2a1a","#ffc738","#3380ff","#4dff73","#ff4db8","#ffebbf"];
+  D.B.forEach((t,i) => add("rect", {x:X(t)-1.2, y:20, width:2.4, height:30, fill:cols[(i*5+Math.floor(i/6))%6]}));
+  [[1.8,"#ffc738"],[15.3,"#fff1a8"],[18.28,"#ff9a3c"]].forEach(([t,c]) => add("circle", {cx:X(t), cy:68, r:4, fill:c}));
+})();
+
+// cenas
+const list = document.getElementById("beats");
+BEATS.forEach(([t,h,p],i) => {
+  const li = document.createElement("li");
+  li.innerHTML = '<button class="beat" type="button" data-t="'+t+'"><time>'+fmt(t)+' s</time><h3>'+h+'</h3><p>'+p+'</p></button>';
+  list.appendChild(li);
+});
+function seek(t){ film.currentTime = t; film.play().catch(()=>{}); }
+list.addEventListener("click", e => { const b = e.target.closest(".beat"); if (b) seek(parseFloat(b.dataset.t)); });
+const strip = document.getElementById("strip");
+function stripSeek(e){ const r = strip.getBoundingClientRect(); film.currentTime = Math.max(0, Math.min(29.9, (e.clientX - r.left) / r.width * 30)); }
+strip.addEventListener("click", stripSeek);
+strip.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") film.currentTime = Math.min(29.9, film.currentTime + 1);
+  if (e.key === "ArrowLeft") film.currentTime = Math.max(0, film.currentTime - 1);
+});
+
+// painel e faixa acompanham o vídeo
+const el = id => document.getElementById(id);
+function sync(){
+  const t = film.currentTime || 0;
+  let n = 0; for (const b of D.B) if (t >= b - 1e-9) n++;
+  let note = "--"; for (const x of D.N) if (x[0] <= t + 1e-9) note = x[1];
+  el("lt").textContent = fmt(t) + "s";
+  el("lb").textContent = n + "/88";
+  el("lf").textContent = ss(16, 22.5, t).toFixed(1);
+  el("ln").textContent = note;
+  el("ph").style.left = (t / 30 * 100) + "%";
+  strip.setAttribute("aria-valuenow", Math.round(t));
+  let cur = 0; BEATS.forEach((b,i) => { if (t >= b[0]) cur = i; });
+  document.querySelectorAll(".beat").forEach((b,i) => b.classList.toggle("on", i === cur));
+}
+film.addEventListener("timeupdate", sync);
+film.addEventListener("seeked", sync);
+(function loop(){ if (!film.paused) sync(); requestAnimationFrame(loop); })();
+sync();
+
+</script>
+</body>
+</html>
