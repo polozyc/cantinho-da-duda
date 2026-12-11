@@ -49,6 +49,11 @@ button{font:inherit;color:inherit}
 .titlebox h1 .o{color:var(--ember)}
 .sub{margin-top:14px;max-width:32ch;color:#cdd1e4;font-size:18px;opacity:0;transform:translateY(6px);transition:opacity 1.4s,transform 1.4s}
 .eyebrow.on,.sub.on{opacity:1;transform:none}
+.hom{margin-top:26px;max-width:34ch;padding-left:16px;border-left:2px solid var(--ember);color:var(--glow);font-size:19px;line-height:1.55;opacity:0;transform:translateY(6px);transition:opacity 1.8s,transform 1.8s}
+.hom.on{opacity:1;transform:none}
+.snd{position:absolute;right:10px;top:8px;cursor:pointer;background:rgba(11,14,25,.6);border:1px solid #3a4468;color:var(--mute);padding:5px 10px;border-radius:999px;font:500 12px var(--body);opacity:0;pointer-events:none;transition:opacity 1s}
+.snd.on{opacity:1;pointer-events:auto}
+.titlebox{min-height:0}
 .stage{position:relative;width:min(100%,560px,calc((100svh - 250px) * 27 / 32));aspect-ratio:27/32;margin:0 auto;border-radius:20px;overflow:hidden;background:#05060c;
   border:1px solid var(--line);box-shadow:0 36px 90px -24px rgba(255,154,60,.32),0 0 0 6px #0f1320}
 .stage canvas{display:block;width:100%;height:100%}
@@ -70,22 +75,18 @@ button{font:inherit;color:inherit}
 </style>
 <div class="page">
   <div class="side">
-    <nav class="menu" aria-label="Menu">
-      <button type="button" id="mBreathe">respirar</button>
-      <button type="button" id="mNote">um recado</button>
-      <button type="button" id="mSound">som: ligado</button>
-      <button type="button" id="mAgain">ver de novo</button>
-    </nav>
     <div class="titlebox">
       <p class="eyebrow" id="eb">feliz natal, Duda</p>
       <h1 id="h1" aria-label="Cantinho da Duda"></h1>
       <p class="sub" id="sub">Pros dias que pesam. O fogo já está aceso, é só sentar um pouquinho.</p>
+      <p class="hom" id="hom">Uma pequena homenagem à nossa amizade, que pra mim é uma alma gêmea.<br>Obrigado por fazer dos meus dias os melhores.</p>
     </div>
   </div>
   <div class="stage" id="stage">
     <canvas id="cv" aria-label="Uma sala de Natal em pixel art: lareira, árvore acesa, neve na janela e um gato dormindo no tapete" role="img"></canvas>
     <div class="vig"></div>
     <div class="hud" id="hud"></div>
+    <button type="button" class="snd" id="snd">som: ligado</button>
     <button type="button" class="go" id="go">
       <svg viewBox="0 0 8 8" aria-hidden="true"><path fill="#ff9a3c" d="M4 0h1v2h1v1h1v3H6v1H2V6H1V3h1V2h1V1h1z"/><path fill="#ffe08a" d="M4 3h1v1h1v2H3V4h1z"/></svg>
       toque para acender
@@ -94,40 +95,7 @@ button{font:inherit;color:inherit}
   </div>
 </div>
 
-<style>
-dialog{border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--ink);padding:0;width:min(92vw,420px);box-shadow:0 30px 80px rgba(0,0,0,.6)}
-dialog::backdrop{background:rgba(5,7,14,.72)}
-.card{padding:30px 28px 26px;text-align:center}
-.card h2{font-size:28px;margin:0 0 12px}
-.card p{color:#cdd1e4}
-.close{margin-top:24px;cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--mute);padding:9px 18px;border-radius:999px;font:500 14px var(--body)}
-.close:hover{color:var(--ink);border-color:var(--ember)}
-.orb{width:150px;height:150px;margin:26px auto 14px;border-radius:50%;
-  background:radial-gradient(circle at 50% 40%,#ffd08a,#ff9a3c 60%,#c9561f);box-shadow:0 0 50px rgba(255,154,60,.45);
-  transform:scale(.62);transition:transform 4s ease-in-out}
-.orb.in{transform:scale(1)}
-.orb.hold{transform:scale(1);transition-duration:.3s}
-.orb.out{transform:scale(.62);transition-duration:6s}
-.say{font:700 26px/1 var(--display);min-height:30px}
-.tip{font-size:14px;color:var(--mute);margin-top:10px}
-</style>
-<dialog id="dBreathe" aria-labelledby="hB">
-  <div class="card">
-    <h2 id="hB">Respira comigo</h2>
-    <p>Acompanha a bolinha. Não precisa fazer nada além disso.</p>
-    <div class="orb" id="orb" aria-hidden="true"></div>
-    <p class="say" id="say" aria-live="polite">pronta?</p>
-    <p class="tip">inspira 4 · segura 2 · solta 6</p>
-    <button type="button" class="close" data-close>fechar</button>
-  </div>
-</dialog>
-<dialog id="dNote" aria-labelledby="hN">
-  <div class="card">
-    <h2 id="hN">Um recado</h2>
-    <p>Hoje pode ser devagar. Se o dia estiver pesado, fica aqui o tempo que quiser. Esse cantinho não cobra nada de você.</p>
-    <button type="button" class="close" data-close>fechar</button>
-  </div>
-</dialog>
+
 
 <script>
 (async function () {
@@ -136,30 +104,11 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ss = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
 
 /* ---------- menu, janelas, título digitado ---------- */
-const dB = $("dBreathe"), dN = $("dNote");
-$("mNote").onclick = () => dN.showModal();
-$("mBreathe").onclick = () => { dB.showModal(); startBreath(); };
-$("mAgain").onclick = () => location.reload();
-document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
-[dB, dN].forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
-dB.addEventListener("close", stopBreath);
-const orb = $("orb"), say = $("say");
-let bt = [];
-function stopBreath() { bt.forEach(clearTimeout); bt = []; orb.className = "orb"; say.textContent = "pronta?"; }
-function cycle() {
-  say.textContent = "inspira"; orb.className = "orb in";
-  bt.push(setTimeout(() => { say.textContent = "segura"; orb.className = "orb hold"; }, 4000));
-  bt.push(setTimeout(() => { say.textContent = "solta"; orb.className = "orb out"; }, 6000));
-  bt.push(setTimeout(cycle, 12000));
-}
-function startBreath() { stopBreath(); bt.push(setTimeout(cycle, 600)); }
-
 const TITLE = "Cantinho da Duda", h1 = $("h1");
 const chars = [...TITLE].map((ch, i) => {
   const s = document.createElement("span");
   s.className = "c" + (i >= 9 ? " o" : ""); s.textContent = ch; h1.appendChild(s); return s;
 });
-const menuBtns = ["mBreathe", "mNote", "mSound", "mAgain"].map($);
 
 /* ---------- dados da cena ---------- */
 const err = $("err");
@@ -506,7 +455,7 @@ function startAll() {
     setInterval(() => { while (T0 + 16.5 + 13.5 * nextLoop - AC.currentTime < 5) { TUNE.forEach(n => schedule(n, 13.5 * nextLoop)); nextLoop++; } }, 1000); }
   else T0 = performance.now() / 1000 + 0.3;
   $("go").classList.add("off"); $("hud").classList.add("on");
-  $("mSound").onclick = () => { soundOn = !soundOn; if (master) master.gain.value = soundOn ? 0.9 : 0; $("mSound").textContent = "som: " + (soundOn ? "ligado" : "desligado"); };
+  $("snd").onclick = () => { soundOn = !soundOn; if (master) master.gain.value = soundOn ? 0.9 : 0; $("snd").textContent = soundOn ? "som: ligado" : "som: desligado"; };
 }
 $("go").onclick = startAll;
 
@@ -526,7 +475,8 @@ function tick() {
     chars.forEach((c, i) => { if (t >= 16.5 + i * 0.1) c.classList.add("on"); });
     if (t >= reveal.eb) $("eb").classList.add("on");
     if (t >= reveal.sub) $("sub").classList.add("on");
-    menuBtns.forEach((b, i) => { if (t >= 25 + i * 0.5) b.classList.add("on"); });
+    if (t >= 26) $("hom").classList.add("on");
+    if (t >= 27) $("snd").classList.add("on");
   }
   requestAnimationFrame(tick);
 }
