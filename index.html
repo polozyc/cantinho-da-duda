@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cantinho da Duda</title>
 <meta name="description" content="Um cantinho pros dias ruins. Feliz Natal, Duda.">
-<meta name="claude:search" content="Cantinho da Duda: uma página de presente de Natal, feita como lugar de conforto para dias ruins. Tem um menu pequeno (acender a lareira, respirar, um recado) e um vídeo de 30 segundos de uma sala de Natal em pixel art, com lareira, árvore acesa, neve e um gato dormindo. Visual noturno e quente.">
+<meta name="claude:search" content="Cantinho da Duda: um site de presente de Natal feito como lugar de conforto para dias ruins. A página começa no escuro e se constrói sozinha ao vivo no navegador: uma faísca corre pela árvore, 88 lâmpadas acendem ao som de uma caixa de música, a lareira pega, cai neve pela janela e um gato dorme no tapete. O título e um menu pequeno (respirar, um recado, som) aparecem aos poucos. Visual de pixel art noturno e quente.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0e19'/%3E%3Cpath d='M8 2l2 4 2 2v4l-2 2H6l-2-2V8l2-2z' fill='%23ff9a3c'/%3E%3Cpath d='M8 7l1 2v3H7V9z' fill='%23ffe08a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* uma sala escura e quente: menu pequeno no alto, o vídeo no centro, mais nada */
+/* uma sala escura que se constrói sozinha; texto e menu entram quando a história chega neles */
 :root{
   --night:#0b0e19; --panel:#141829; --line:#262d47; --ink:#ece9f4; --mute:#a2a8c0;
   --ember:#ff9a3c; --glow:#ffd08a; --bulb:#6fe3d4;
@@ -22,79 +22,93 @@
 *{box-sizing:border-box}
 html{background:var(--night)}
 body{margin:0;min-height:100vh;color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;
-  background:
-   radial-gradient(640px 520px at 50% 62%,rgba(255,154,60,.17),transparent 70%),
-   radial-gradient(520px 360px at 12% 0%,rgba(111,227,212,.07),transparent 70%),
-   var(--night)}
-h1{font-family:var(--display);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+  background:radial-gradient(620px 520px at 70% 55%,rgba(255,154,60,.12),transparent 70%),var(--night)}
+h1,h2{font-family:var(--display);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
 p{margin:0}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--bulb);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;max-width:1000px;margin:0 auto;padding:18px 20px}
-.brand{display:flex;align-items:center;gap:10px;font:700 20px/1 var(--display);color:var(--ink);text-decoration:none}
-.brand svg{width:22px;height:22px;image-rendering:pixelated}
-.menu{display:flex;flex-wrap:wrap;gap:8px}
-.menu button{cursor:pointer;background:rgba(20,24,41,.8);border:1px solid var(--line);color:var(--mute);
-  padding:9px 15px;border-radius:999px;font:500 14px/1 var(--body);transition:color .2s,border-color .2s,background .2s}
-.menu button:hover{color:var(--ink);border-color:var(--ember);background:#1c1a2a}
-.menu .lit{color:var(--night);background:var(--ember);border-color:var(--ember)}
-.menu .lit:hover{color:var(--night);background:var(--glow);border-color:var(--glow)}
+.page{max-width:1100px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.side{display:flex;flex-direction:column;gap:26px}
+.menu{display:flex;flex-wrap:wrap;gap:8px;min-height:38px}
+.menu button{cursor:pointer;background:rgba(20,24,41,.85);border:1px solid var(--line);color:var(--mute);
+  padding:9px 15px;border-radius:999px;font:500 14px/1 var(--body);
+  opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .7s,transform .7s,color .2s,border-color .2s}
+.menu button.on{opacity:1;transform:none;pointer-events:auto}
+.menu button:hover{color:var(--ink);border-color:var(--ember)}
+.titlebox{min-height:150px}
+.eyebrow{font:500 14px/1 var(--body);color:var(--bulb);letter-spacing:.06em;opacity:0;transition:opacity 1.2s}
+.titlebox h1{font-size:clamp(38px,9vw,72px);margin-top:14px;min-height:1.05em}
+.titlebox h1 .c{opacity:0}
+.titlebox h1 .c.on{opacity:1}
+.titlebox h1 .o{color:var(--ember)}
+.sub{margin-top:14px;max-width:32ch;color:#cdd1e4;font-size:18px;opacity:0;transform:translateY(6px);transition:opacity 1.4s,transform 1.4s}
+.eyebrow.on,.sub.on{opacity:1;transform:none}
+.stage{position:relative;width:min(100%,560px,calc((100svh - 250px) * 27 / 32));aspect-ratio:27/32;margin:0 auto;border-radius:20px;overflow:hidden;background:#05060c;
+  border:1px solid var(--line);box-shadow:0 36px 90px -24px rgba(255,154,60,.32),0 0 0 6px #0f1320}
+.stage canvas{display:block;width:100%;height:100%}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(0,0,0,.5) 100%)}
+.hud{position:absolute;left:12px;top:10px;font:500 12px/1.2 var(--display);color:#bfe0ff;text-shadow:1px 1px 0 rgba(0,0,0,.8);opacity:0;transition:opacity 1s;pointer-events:none}
+.hud.on{opacity:.9}
+.go{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;cursor:pointer;display:flex;align-items:center;gap:12px;
+  background:rgba(11,14,25,.78);border:1px solid #3a4468;color:var(--ink);padding:14px 22px;border-radius:999px;font:700 20px/1 var(--display);
+  animation:pulse 2.4s ease-in-out infinite;transition:opacity .8s}
+.go svg{width:22px;height:22px;image-rendering:pixelated}
+.go.off{opacity:0;pointer-events:none;animation:none}
+@keyframes pulse{50%{box-shadow:0 0 30px rgba(255,154,60,.45);border-color:var(--ember)}}
+.err{position:absolute;inset:auto 12px 12px;color:#ffb4a8;font-size:14px;text-align:center}
+@media (min-width:900px){
+  .page{grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:100vh;gap:48px;padding:24px 28px}
+  .side{gap:44px}
+  .stage{margin:0;width:min(560px,calc((100svh - 56px) * 27 / 32))}
+}
 </style>
-<header class="top">
-  <a class="brand" href="#">
-    <svg viewBox="0 0 8 8" aria-hidden="true"><path fill="#ff9a3c" d="M4 0h1v2h1v1h1v3H6v1H2V6H1V3h1V2h1V1h1z"/><path fill="#ffe08a" d="M4 3h1v1h1v2H3V4h1z"/></svg>
-    cantinho da Duda
-  </a>
-  <nav class="menu" aria-label="Menu">
-    <button type="button" class="lit" id="mPlay">acender a lareira</button>
-    <button type="button" id="mBreathe">respirar</button>
-    <button type="button" id="mNote">um recado</button>
-  </nav>
-</header>
-
-<style>
-.stage{max-width:1000px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.eyebrow{font:500 14px/1 var(--body);color:var(--bulb);letter-spacing:.06em}
-.stage h1{font-size:clamp(40px,8vw,72px);margin-top:14px}
-.stage h1 em{font-style:normal;color:var(--ember)}
-.sub{margin-top:14px;max-width:34ch;color:#cdd1e4;font-size:18px}
-.screen{margin-top:34px;width:min(100%,520px);aspect-ratio:27/32;border-radius:22px;overflow:hidden;background:#000;
-  border:1px solid var(--line);box-shadow:0 36px 90px -24px rgba(255,154,60,.35),0 0 0 7px #0f1320}
-.screen video{display:block;width:100%;height:100%;object-fit:cover}
-.foot{margin-top:30px;font-size:14px;color:var(--mute)}
-@media (max-width:520px){.screen{border-radius:16px;box-shadow:0 24px 70px -24px rgba(255,154,60,.35),0 0 0 5px #0f1320}}
-</style>
-<main class="stage">
-  <p class="eyebrow">feliz natal, Duda</p>
-  <h1>Cantinho <em>da Duda</em></h1>
-  <p class="sub">Pros dias que pesam. O fogo já está aceso, é só sentar um pouquinho.</p>
-  <div class="screen" id="screen">
-    <video id="film" controls loop playsinline preload="metadata" poster="poster.jpg" src="lareira.mp4"></video>
+<div class="page">
+  <div class="side">
+    <nav class="menu" aria-label="Menu">
+      <button type="button" id="mBreathe">respirar</button>
+      <button type="button" id="mNote">um recado</button>
+      <button type="button" id="mSound">som: ligado</button>
+      <button type="button" id="mAgain">ver de novo</button>
+    </nav>
+    <div class="titlebox">
+      <p class="eyebrow" id="eb">feliz natal, Duda</p>
+      <h1 id="h1" aria-label="Cantinho da Duda"></h1>
+      <p class="sub" id="sub">Pros dias que pesam. O fogo já está aceso, é só sentar um pouquinho.</p>
+    </div>
   </div>
-  <p class="foot">Com carinho, pra quando precisar.</p>
-</main>
+  <div class="stage" id="stage">
+    <canvas id="cv" aria-label="Uma sala de Natal em pixel art: lareira, árvore acesa, neve na janela e um gato dormindo no tapete" role="img"></canvas>
+    <div class="vig"></div>
+    <div class="hud" id="hud"></div>
+    <button type="button" class="go" id="go">
+      <svg viewBox="0 0 8 8" aria-hidden="true"><path fill="#ff9a3c" d="M4 0h1v2h1v1h1v3H6v1H2V6H1V3h1V2h1V1h1z"/><path fill="#ffe08a" d="M4 3h1v1h1v2H3V4h1z"/></svg>
+      toque para acender
+    </button>
+    <p class="err" id="err" hidden></p>
+  </div>
+</div>
 
 <style>
 dialog{border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--ink);padding:0;width:min(92vw,420px);box-shadow:0 30px 80px rgba(0,0,0,.6)}
 dialog::backdrop{background:rgba(5,7,14,.72)}
 .card{padding:30px 28px 26px;text-align:center}
-.card h2{font:700 28px/1.1 var(--display);margin:0 0 12px}
+.card h2{font-size:28px;margin:0 0 12px}
 .card p{color:#cdd1e4}
 .close{margin-top:24px;cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--mute);padding:9px 18px;border-radius:999px;font:500 14px var(--body)}
 .close:hover{color:var(--ink);border-color:var(--ember)}
-.orb{width:150px;height:150px;margin:26px auto 14px;border-radius:50%;display:grid;place-items:center;
+.orb{width:150px;height:150px;margin:26px auto 14px;border-radius:50%;
   background:radial-gradient(circle at 50% 40%,#ffd08a,#ff9a3c 60%,#c9561f);box-shadow:0 0 50px rgba(255,154,60,.45);
   transform:scale(.62);transition:transform 4s ease-in-out}
 .orb.in{transform:scale(1)}
 .orb.hold{transform:scale(1);transition-duration:.3s}
 .orb.out{transform:scale(.62);transition-duration:6s}
-.say{font:700 26px/1 var(--display);color:var(--ink);min-height:30px}
+.say{font:700 26px/1 var(--display);min-height:30px}
 .tip{font-size:14px;color:var(--mute);margin-top:10px}
 </style>
 <dialog id="dBreathe" aria-labelledby="hB">
@@ -116,30 +130,408 @@ dialog::backdrop{background:rgba(5,7,14,.72)}
 </dialog>
 
 <script>
-const film = document.getElementById("film");
-const dB = document.getElementById("dBreathe"), dN = document.getElementById("dNote");
+(async function () {
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ss = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
 
-document.getElementById("mPlay").addEventListener("click", () => {
-  document.getElementById("screen").scrollIntoView({behavior:"smooth", block:"center"});
-  film.play().catch(() => {});
-});
-document.getElementById("mNote").addEventListener("click", () => dN.showModal());
-document.getElementById("mBreathe").addEventListener("click", () => { dB.showModal(); startBreath(); });
-document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
+/* ---------- menu, janelas, título digitado ---------- */
+const dB = $("dBreathe"), dN = $("dNote");
+$("mNote").onclick = () => dN.showModal();
+$("mBreathe").onclick = () => { dB.showModal(); startBreath(); };
+$("mAgain").onclick = () => location.reload();
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
 [dB, dN].forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
 dB.addEventListener("close", stopBreath);
-
-// respiração guiada: inspira 4s, segura 2s, solta 6s
-const orb = document.getElementById("orb"), say = document.getElementById("say");
-let timers = [];
-function stopBreath(){ timers.forEach(clearTimeout); timers = []; orb.className = "orb"; say.textContent = "pronta?"; }
-function cycle(){
+const orb = $("orb"), say = $("say");
+let bt = [];
+function stopBreath() { bt.forEach(clearTimeout); bt = []; orb.className = "orb"; say.textContent = "pronta?"; }
+function cycle() {
   say.textContent = "inspira"; orb.className = "orb in";
-  timers.push(setTimeout(() => { say.textContent = "segura"; orb.className = "orb hold"; }, 4000));
-  timers.push(setTimeout(() => { say.textContent = "solta"; orb.className = "orb out"; }, 6000));
-  timers.push(setTimeout(cycle, 12000));
+  bt.push(setTimeout(() => { say.textContent = "segura"; orb.className = "orb hold"; }, 4000));
+  bt.push(setTimeout(() => { say.textContent = "solta"; orb.className = "orb out"; }, 6000));
+  bt.push(setTimeout(cycle, 12000));
 }
-function startBreath(){ stopBreath(); timers.push(setTimeout(cycle, 600)); }
+function startBreath() { stopBreath(); bt.push(setTimeout(cycle, 600)); }
+
+const TITLE = "Cantinho da Duda", h1 = $("h1");
+const chars = [...TITLE].map((ch, i) => {
+  const s = document.createElement("span");
+  s.className = "c" + (i >= 9 ? " o" : ""); s.textContent = ch; h1.appendChild(s); return s;
+});
+const menuBtns = ["mBreathe", "mNote", "mSound", "mAgain"].map($);
+
+/* ---------- dados da cena ---------- */
+const err = $("err");
+let META, BUF;
+try {
+  [META, BUF] = await Promise.all([
+    fetch("meta.json").then(r => r.json()),
+    fetch("scene.bin").then(r => r.arrayBuffer())]);
+} catch (e) { err.hidden = false; err.textContent = "Não consegui carregar a sala. Recarregue a página."; return; }
+const W = META.W, H = META.H, N = W * H;
+const CAM = META.cam, FWD = META.fwd, RGT = META.rgt, UPV = META.up, TANF = META.tanf, ASP = META.asp;
+const SP = new Float32Array(BUF, 0, N * 3);
+const sn8 = new Int8Array(BUF, N * 12, N * 3), sa8 = new Uint8Array(BUF, N * 15, N * 3);
+const SMAT = new Uint8Array(BUF, N * 18, N), SEM = new Uint8Array(BUF, N * 19, N), SAUX = new Uint16Array(BUF, N * 20, N);
+const SN = new Float32Array(N * 3), SA = new Float32Array(N * 3), SD = new Float32Array(N), RD = new Float32Array(N * 3);
+for (let i = 0; i < N * 3; i++) { SN[i] = sn8[i] / 127; SA[i] = sa8[i] / 100; }
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+  const i = y * W + x, i3 = i * 3;
+  SD[i] = Math.hypot(SP[i3] - CAM[0], SP[i3 + 1] - CAM[1], SP[i3 + 2] - CAM[2]);
+  const px = ((x + .5) / W * 2 - 1) * TANF * ASP, py = (1 - (y + .5) / H * 2) * TANF;
+  const dx = FWD[0] + px * RGT[0] + py * UPV[0], dy = FWD[1] + px * RGT[1] + py * UPV[1], dz = FWD[2] + px * RGT[2] + py * UPV[2];
+  const l = Math.hypot(dx, dy, dz); RD[i3] = dx / l; RD[i3 + 1] = dy / l; RD[i3 + 2] = dz / l;
+}
+const WP = new Float32Array(SP), WN = new Float32Array(SN), WA = new Float32Array(SA), WD = new Float32Array(SD);
+const WMAT = new Uint8Array(SMAT), WEM = new Uint8Array(SEM), WAUX = new Uint16Array(SAUX);
+const dirtyFlag = new Uint8Array(N); let dirty = [];
+
+function project(x, y, z) {
+  const vx = x - CAM[0], vy = y - CAM[1], vz = z - CAM[2];
+  const d = vx * FWD[0] + vy * FWD[1] + vz * FWD[2];
+  const sx = ((vx * RGT[0] + vy * RGT[1] + vz * RGT[2]) / d / (TANF * ASP) + 1) * .5 * W;
+  const sy = (1 - (vx * UPV[0] + vy * UPV[1] + vz * UPV[2]) / d / TANF) * .5 * H;
+  return [sx, sy, d];
+}
+
+/* ---------- a história ---------- */
+const T_SPARK = 1.8, T_B0 = META.bulbT[0], T_STAR = 15.3, T_FIRE = 16.0, T_POP = 18.28, T_SNOW = 20.5;
+const BT = META.bulbT, NB = BT.length;
+const FL = META.flakes, NF = FL.x0.length;
+const flX = new Float32Array(NF), flY = new Float32Array(NF), flRest = new Uint8Array(NF), flAct = new Uint8Array(NF);
+function flakes(t) {
+  let rest = 0;
+  for (let i = 0; i < NF; i++) {
+    const fall = (FL.top - FL.gnd) / FL.v[i], per = fall + FL.rest;
+    const act = t >= FL.t0[i]; flAct[i] = act ? 1 : 0;
+    let tau = 0; if (act) { tau = (t - FL.t0[i]) % per; }
+    const r = act && tau >= fall; flRest[i] = r ? 1 : 0; if (r) rest++;
+    flY[i] = FL.top - FL.v[i] * Math.min(tau, fall);
+    flX[i] = FL.x0[i] + 0.12 * Math.sin(0.9 * t + FL.ph[i]);
+  }
+  return rest;
+}
+function story(t) {
+  let bulbs = 0; for (let i = 0; i < NB; i++) if (t >= BT[i] - 1e-9) bulbs++;
+  const ramp = ss(T_FIRE, T_FIRE + 6.5, t);
+  const heat = ramp * (1 + 0.75 * Math.sin(t * 9.1 + 2 * Math.sin(t * 2.3)));
+  const u = (t - T_SPARK) / (T_B0 - T_SPARK);
+  return { spark: (u >= 0 && u <= 1.15) ? u : null, bulbs, star: ss(T_STAR, T_STAR + 1.2, t), ramp, heat,
+           window: 0.06 + 0.94 * ss(14, 26, t), snow: NF - flakes(t) };
+}
+function pose(t) {
+  const d = t - T_POP;
+  return { breath: 0.5 - 0.5 * Math.cos(2 * Math.PI * 8 * t / 30),
+           ear: Math.exp(-(((d - 0.08) / 0.06) ** 2)) - 0.5 * Math.exp(-(((d - 0.24) / 0.08) ** 2)) };
+}
+const bulbLevel = dt => dt >= -1e-9 ? 0.5 + 0.5 * ss(0, 0.12, dt) : 0;
+
+/* ---------- o gato, refeito a cada quadro ---------- */
+const CAT = META.cat, A0 = -0.35, CS = Math.cos(A0), SN0 = Math.sin(A0), K = 1.3;
+const FUR = [0.86, 0.52, 0.22], CREAM = [0.95, 0.88, 0.75];
+function catPrims(ps) {
+  const b = ps.breath, e = ps.ear, ry = 0.28 * (1 + 0.08 * b), out = [];
+  const xf = c => [CS * c[0] + SN0 * c[2] + CAT[0], c[1] + CAT[1], -SN0 * c[0] + CS * c[2] + CAT[2]];
+  const part = (c, r, col, mat) => out.push({ k: 0, c: xf(c.map(v => v * K)), r: r.map(v => v * K), a: A0, col, mat });
+  part([0, 0.03 + ry * 0.95, 0], [0.62, ry, 0.4], FUR, 8);
+  part([-0.25, 0.3 + 0.01 * b, 0.05], [0.34, 0.27, 0.34], FUR, 8);
+  part([0.58, 0.27 + 0.01 * b, 0.18], [0.23, 0.2, 0.2], FUR, 8);
+  part([0.74, 0.21, 0.22], [0.12, 0.08, 0.12], CREAM, 0);
+  part([0.84, 0.25, 0.22], [0.03, 0.02, 0.03], [0.95, 0.55, 0.55], 0);
+  part([0.68, 0.31, 0.37], [0.05, 0.014, 0.014], [0.1, 0.05, 0.03], 0);
+  for (const [z, kick] of [[0.06, 0], [0.3, e]]) {
+    const c = xf([0.58 + 0.01 * kick, 0.4 - 0.06 * kick, z + 0.03 * kick].map(v => v * K));
+    out.push({ k: 1, c, r: [0.095 * K, 0, 0.2 * K], a: 0, col: FUR, mat: 8 });
+  }
+  part([0.6, 0.07, 0.42], [0.15, 0.07, 0.08], CREAM, 0);
+  for (let i = 0; i < 11; i++) {
+    const th = 0.35 + i * 0.24;
+    part([0.02 + 0.62 * Math.cos(th) * 0.95, 0.1 + 0.005 * i, 0.04 + 0.5 * Math.sin(th) + 0.1], [0.095, 0.085, 0.095], i < 9 ? FUR : CREAM, 8);
+  }
+  return out;
+}
+const fract = v => v - Math.floor(v);
+const h2 = (x, y) => fract(Math.sin(x * 127.1 + y * 311.7) * 43758.5453);
+function rasterCat(ps) {
+  for (const i of dirty) {
+    const i3 = i * 3;
+    WP[i3] = SP[i3]; WP[i3 + 1] = SP[i3 + 1]; WP[i3 + 2] = SP[i3 + 2];
+    WN[i3] = SN[i3]; WN[i3 + 1] = SN[i3 + 1]; WN[i3 + 2] = SN[i3 + 2];
+    WA[i3] = SA[i3]; WA[i3 + 1] = SA[i3 + 1]; WA[i3 + 2] = SA[i3 + 2];
+    WD[i] = SD[i]; WMAT[i] = SMAT[i]; WEM[i] = SEM[i]; WAUX[i] = SAUX[i]; dirtyFlag[i] = 0;
+  }
+  dirty = [];
+  for (const p of catPrims(ps)) {
+    let bcx = p.c[0], bcy = p.c[1], bcz = p.c[2], br;
+    if (p.k === 0) br = Math.max(...p.r); else { bcy += p.r[2] / 2; br = Math.hypot(Math.max(p.r[0], p.r[1]), p.r[2] / 2); }
+    let x0 = W, y0 = H, x1 = 0, y1 = 0, full = false;
+    for (let s = 0; s < 8; s++) {
+      const [sx, sy, d] = project(bcx + ((s & 1) ? br : -br), bcy + ((s & 2) ? br : -br), bcz + ((s & 4) ? br : -br));
+      if (d < 0.3) { full = true; break; }
+      x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
+    }
+    x0 = full ? 0 : Math.max(0, Math.floor(x0) - 1); y0 = full ? 0 : Math.max(0, Math.floor(y0) - 1);
+    x1 = full ? W : Math.min(W, Math.floor(x1) + 2); y1 = full ? H : Math.min(H, Math.floor(y1) + 2);
+    const ca = Math.cos(p.a), sa = Math.sin(p.a);
+    const ox0 = CAM[0] - p.c[0], oy0 = CAM[1] - p.c[1], oz0 = CAM[2] - p.c[2];
+    let ox, oy, oz, rx, ry, rz;
+    if (p.k === 0) { rx = p.r[0]; ry = p.r[1]; rz = p.r[2];
+      ox = (ca * ox0 - sa * oz0) / rx; oy = oy0 / ry; oz = (sa * ox0 + ca * oz0) / rz; }
+    const r0 = p.r[0], r1 = p.r[1], h = p.r[2], kk = (r1 - r0) / h;
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+      const i = y * W + x, i3 = i * 3, dx0 = RD[i3], dy0 = RD[i3 + 1], dz0 = RD[i3 + 2];
+      let t = Infinity, nx = 0, ny = 0, nz = 0;
+      if (p.k === 0) {
+        const dx = (ca * dx0 - sa * dz0) / rx, dy = dy0 / ry, dz = (sa * dx0 + ca * dz0) / rz;
+        const A = dx * dx + dy * dy + dz * dz, B = dx * ox + dy * oy + dz * oz, C = ox * ox + oy * oy + oz * oz - 1;
+        const disc = B * B - A * C;
+        if (disc > 0) { const tt = (-B - Math.sqrt(disc)) / A;
+          if (tt > 1e-4) { t = tt;
+            const qx = (ox + tt * dx) / rx, qy = (oy + tt * dy) / ry, qz = (oz + tt * dz) / rz, l = Math.hypot(qx, qy, qz) + 1e-12;
+            const lx = qx / l, lz = qz / l; nx = ca * lx + sa * lz; ny = qy / l; nz = -sa * lx + ca * lz; } }
+      } else {
+        const rr = r0 + kk * oy0;
+        let A = dx0 * dx0 + dz0 * dz0 - (kk * dy0) ** 2; if (Math.abs(A) < 1e-9) A = 1e-9;
+        const B = ox0 * dx0 + oz0 * dz0 - kk * dy0 * rr, C = ox0 * ox0 + oz0 * oz0 - rr * rr, disc = B * B - A * C;
+        if (disc > 0) { const s = Math.sqrt(disc);
+          for (const tt of [(-B - s) / A, (-B + s) / A]) {
+            const yy = oy0 + tt * dy0;
+            if (tt > 1e-4 && yy >= 0 && yy <= h && tt < t) { t = tt;
+              const xx = ox0 + tt * dx0, zz = oz0 + tt * dz0, l = Math.hypot(xx, -kk * (r0 + kk * yy), zz) + 1e-12;
+              nx = xx / l; ny = -kk * (r0 + kk * yy) / l; nz = zz / l; } } }
+      }
+      if (t < WD[i]) {
+        WD[i] = t; WP[i3] = CAM[0] + t * dx0; WP[i3 + 1] = CAM[1] + t * dy0; WP[i3 + 2] = CAM[2] + t * dz0;
+        WN[i3] = nx; WN[i3 + 1] = ny; WN[i3 + 2] = nz;
+        WA[i3] = p.col[0]; WA[i3 + 1] = p.col[1]; WA[i3 + 2] = p.col[2];
+        WMAT[i] = p.mat; WEM[i] = 0; WAUX[i] = 65535;
+        if (!dirtyFlag[i]) { dirtyFlag[i] = 1; dirty.push(i); }
+      }
+    }
+  }
+  const cs = Math.cos(0.35), sn = Math.sin(0.35);
+  for (const i of dirty) if (WMAT[i] === 8) {
+    const i3 = i * 3, x = WP[i3], y = WP[i3 + 1], z = WP[i3 + 2];
+    const lx = cs * (x - CAT[0]) - sn * (z - CAT[2]), lz = sn * (x - CAT[0]) + cs * (z - CAT[2]);
+    const s = Math.sin(lx * 19 + 2.5 * Math.sin(lz * 5) + y * 4);
+    const f = (s > 0.3 ? 0.38 : 1) * (0.92 + 0.1 * h2(Math.floor(x * 40), Math.floor(z * 40)));
+    WA[i3] *= f; WA[i3 + 1] *= f; WA[i3 + 2] *= f;
+  }
+}
+
+/* ---------- luz ---------- */
+const BC = META.bulbCols, bcol = i => BC[(i * 5 + Math.floor(i / 6)) % 6];
+const tab = new Float32Array(257 * 3), col = new Float32Array(N * 3), gd = new Float32Array(N * 3), gs = new Float32Array(N * 3);
+function kernel(sig, rad) {
+  const k = new Float32Array((2 * rad + 1) ** 2); let s = 0;
+  for (let y = -rad; y <= rad; y++) for (let x = -rad; x <= rad; x++) { const v = Math.exp(-(x * x + y * y) / (2 * sig * sig)); k[(y + rad) * (2 * rad + 1) + x + rad] = v; s += v; }
+  for (let i = 0; i < k.length; i++) k[i] /= s;
+  return k;
+}
+const KD = (() => { const a = kernel(1.2, 14), b = kernel(4.5, 14); for (let i = 0; i < a.length; i++) a[i] = 1.6 * a[i] + 2.2 * b[i]; return a; })(), RD_ = 14;
+const KS = (() => { const a = kernel(3.0, 9); for (let i = 0; i < a.length; i++) a[i] *= 2.5; return a; })(), RS = 9;
+function splat(buf, ker, rad, x, y, r, g, b) {
+  const w = 2 * rad + 1;
+  for (let j = -rad; j <= rad; j++) { const yy = y + j; if (yy < 0 || yy >= H) continue;
+    for (let i = -rad; i <= rad; i++) { const xx = x + i; if (xx < 0 || xx >= W) continue;
+      const k = ker[(j + rad) * w + i + rad], o = (yy * W + xx) * 3;
+      buf[o] += r * k; buf[o + 1] += g * k; buf[o + 2] += b * k; } }
+}
+const LUT = new Uint8ClampedArray(4097);
+for (let i = 0; i <= 4096; i++) { const c = i / 512; LUT[i] = Math.pow(c / (1 + 0.75 * c), 1 / 1.75) * 255; }
+const lowCv = document.createElement("canvas"); lowCv.width = W; lowCv.height = H;
+const lowCtx = lowCv.getContext("2d"), img = lowCtx.createImageData(W, H);
+const blmCv = document.createElement("canvas"); blmCv.width = W; blmCv.height = H;
+const blmCtx = blmCv.getContext("2d"), blmImg = blmCtx.createImageData(W, H);
+const b1 = document.createElement("canvas"); b1.width = 68; b1.height = 80;
+const b2 = document.createElement("canvas"); b2.width = 34; b2.height = 40;
+const b1c = b1.getContext("2d"), b2c = b2.getContext("2d");
+[b1c, b2c].forEach(c => { c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high"; });
+
+const fireSel = [];
+for (let i = 0; i < N; i++) { const i3 = i * 3, m = SMAT[i];
+  if ((m === 12 || m === 9) && SP[i3 + 2] < 0.7 && Math.abs(SP[i3] + 2.15) < 0.75 && SP[i3 + 1] < 1.5) fireSel.push(i); }
+
+function frame(t, S, ps) {
+  rasterCat(ps);
+  const { ramp, heat, window: wl, star, bulbs } = S;
+  const flare = 1 + 0.9 * Math.exp(-(((t - T_POP) / 0.14) ** 2));
+  const L = [];
+  if (heat > 0) L.push([-2.15, 0.8, 0.9, 1.0 * 1.2 * heat * flare, 0.5 * 1.2 * heat * flare, 0.2 * 1.2 * heat * flare]);
+  L.push([1.7, 2.4, 0.9, 0.3 * 1.5 * wl, 0.45 * 1.5 * wl, 1.0 * 1.5 * wl]);
+  L.push([1.7, 1.9, 2.6, 0.2 * 0.6 * wl, 0.3 * 0.6 * wl, 0.7 * 0.6 * wl]);
+  L.push([-0.15, 3.9, 2.0, 1.2 * star, 0.8 * 1.2 * star, 0.4 * 1.2 * star]);
+  L.push([1.9, 5.4, 1.8, 0.8 * star, 0.8 * 0.8 * star, 0.5 * 0.8 * star]);
+  tab.fill(0);
+  for (let i = 0; i < NB; i++) { const lv = bulbLevel(t - BT[i]) * 2.4, c = bcol(i); tab[(i + 1) * 3] = c[0] * lv; tab[(i + 1) * 3 + 1] = c[1] * lv; tab[(i + 1) * 3 + 2] = c[2] * lv; }
+  tab[89 * 3] = S.star * 3.0; tab[89 * 3 + 1] = S.star * 3.0 * 0.85; tab[89 * 3 + 2] = S.star * 3.0 * 0.4;
+  tab[90 * 3] = 0.8 * (0.25 + 1.5 * wl); tab[90 * 3 + 1] = 0.88 * (0.25 + 1.5 * wl); tab[90 * 3 + 2] = 1.0 * (0.25 + 1.5 * wl);
+  const bAmb = bulbs / NB, sp = S.spark;
+  for (let i = 0; i < N; i++) {
+    const i3 = i * 3, m = WMAT[i], pz = WP[i3 + 2];
+    if (m === 5 || m === 13 || (m === 10 && pz < -0.3)) {
+      const f = wl * (0.55 + (m === 5 ? 0.4 : 0));
+      col[i3] = WA[i3] * f; col[i3 + 1] = WA[i3 + 1] * f; col[i3 + 2] = WA[i3 + 2] * f; continue;
+    }
+    const px = WP[i3], py = WP[i3 + 1], nx = WN[i3], ny = WN[i3 + 1], nz = WN[i3 + 2];
+    const up = 0.65 + 0.35 * ny, rb = ramp * (0.6 + 0.4 * ny);
+    let lr = 0.007 * up + 0.03 * bAmb + 0.11 * rb, lg = 0.01 * up + 0.026 * bAmb + 0.075 * rb, lb = 0.02 * up + 0.018 * bAmb + 0.045 * rb;
+    for (let k = 0; k < L.length; k++) {
+      const l = L[k], dx = l[0] - px, dy = l[1] - py, dz = l[2] - pz, d2 = dx * dx + dy * dy + dz * dz;
+      const w = clamp((nx * dx + ny * dy + nz * dz) / Math.sqrt(d2 + 1e-9) * 0.8 + 0.2, 0, 1) / (0.4 + 0.09 * d2);
+      lr += l[3] * w; lg += l[4] * w; lb += l[5] * w;
+    }
+    if (m === 14) { lr = Math.min(lr, 0.62); lg = Math.min(lg, 0.62); lb = Math.min(lb, 0.62); }
+    const e = WEM[i] * 3;
+    let r = WA[i3] * lr + tab[e], g = WA[i3 + 1] * lg + tab[e + 1], b = WA[i3 + 2] * lb + tab[e + 2];
+    if (sp !== null && WAUX[i] !== 65535 && WAUX[i] / 65534 < sp) { r += 0.72; g += 0.52; b += 0.16; }
+    if (m === 9) { r += 0.9 * heat * 0.5; g += 0.3 * heat * 0.5; b += 0.05 * heat * 0.5; }
+    col[i3] = r; col[i3 + 1] = g; col[i3 + 2] = b;
+  }
+  // chamas desenhadas sobre a lareira
+  if (ramp > 0) {
+    const inten = new Float32Array(fireSel.length), amp = clamp(ramp * 3, 0, 1);
+    for (let kq = 0; kq < 6; kq++) {
+      const xk = -0.55 + 0.22 * kq + 0.07 * Math.sin(7 * t + kq * 2.1);
+      let hk = ramp * flare * (0.7 + 0.35 * Math.sin(9 * t + kq * 1.7) + 0.2 * Math.sin(17 * t + kq)) * 0.95; hk = Math.max(hk, 0.05);
+      for (let j = 0; j < fireSel.length; j++) {
+        const i3 = fireSel[j] * 3, fx = SP[i3] + 2.15, fy = Math.max(SP[i3 + 1] - 0.12, 0), q = clamp(fy / hk, 0, 1);
+        const prof = Math.pow(clamp(1 - fy / hk, 0, 1), 1.2), wid = 0.14 * (1 - 0.6 * q) + 0.03;
+        inten[j] += prof * Math.exp(-(((fx - xk) / wid) ** 2));
+      }
+    }
+    for (let j = 0; j < fireSel.length; j++) {
+      const v = Math.min(inten[j], 1.4) * amp, o = fireSel[j] * 3;
+      col[o] += Math.min(1.2, v * 1.8) * 2.6; col[o + 1] += Math.pow(v, 1.5) * 0.85 * 2.6; col[o + 2] += Math.pow(v, 3.2) * 0.5 * 2.6;
+    }
+  }
+  // brilho das luzinhas
+  gd.fill(0); gs.fill(0);
+  for (let i = 0; i < bulbs; i++) { const [x, y] = META.bulbPx[i], lv = bulbLevel(t - BT[i]), c = bcol(i);
+    splat(gd, KD, RD_, x, y, c[0] * lv, c[1] * lv, c[2] * lv); splat(gs, KS, RS, x, y, c[0] * lv, c[1] * lv, c[2] * lv); }
+  if (star > 0) { const [x, y] = META.starPx; splat(gd, KD, RD_, x, y, 5 * star, 4.25 * star, 2 * star); splat(gs, KS, RS, x, y, 5 * star, 4.25 * star, 2 * star); }
+  if (sp !== null) for (let k = 0; k < 14; k++) {
+    const j = Math.floor(clamp(sp - k * 0.012, 0, 0.999) * 399), [x, y] = META.pathPx[j], v = 4 * Math.pow(0.8, k);
+    splat(gd, KD, RD_, x, y, v, v * 0.8, v * 0.35); splat(gs, KS, RS, x, y, v, v * 0.8, v * 0.35);
+  }
+  for (let i = 0; i < N * 3; i++) col[i] += gd[i] + WA[i] * gs[i];
+  // neve, brasas e vapor
+  for (let i = 0; i < NF; i++) { if (!flAct[i]) continue;
+    const [sx, sy] = project(flX[i], flY[i], FL.z[i]), ix = Math.trunc(sx), iy = Math.trunc(sy);
+    if (ix < 0 || ix >= W || iy < 0 || iy >= H) continue;
+    const m = SMAT[iy * W + ix]; if (m !== 5 && m !== 13 && m !== 10) continue;
+    const o = (iy * W + ix) * 3, v = 0.5 + 0.7 * wl;
+    col[o] = Math.max(col[o], 0.8 * v); col[o + 1] = Math.max(col[o + 1], 0.9 * v); col[o + 2] = Math.max(col[o + 2], v); }
+  const d = t - T_POP;
+  if (d >= 0 && d < 1) META.embers.forEach(([vx, vy, rx, rz]) => {
+    const [sx, sy] = project(-2.15 + rx + vx * d, 0.5 + vy * d - 2 * d * d, 0.5 + rz), ix = Math.trunc(sx), iy = Math.trunc(sy);
+    if (ix >= 0 && ix < W && iy >= 0 && iy < H) { const o = (iy * W + ix) * 3; col[o] += 1.4 * (1 - d); col[o + 1] += 0.6 * (1 - d); col[o + 2] += 0.15 * (1 - d); } });
+  if (ramp > 0) for (let k = 0; k < 4; k++) {
+    const ph = (t * 0.5 + k * 0.25) % 1, [sx, sy] = project(2.4 + 0.04 * Math.sin(6 * ph + k), 1.2 + 0.4 * ph, 2.9), ix = Math.trunc(sx), iy = Math.trunc(sy);
+    if (ix >= 0 && ix < W && iy >= 0 && iy < H) { const o = (iy * W + ix) * 3, v = ramp * 0.25 * (1 - ph); col[o] += 0.5 * v; col[o + 1] += 0.5 * v; col[o + 2] += 0.55 * v; } }
+  // do número para o pixel
+  const px = img.data, bp = blmImg.data;
+  for (let i = 0, o = 0; i < N; i++, o += 4) {
+    for (let c = 0; c < 3; c++) {
+      const v = col[i * 3 + c], idx = clamp((v * 512) | 0, 0, 4096), out = LUT[idx];
+      px[o + c] = out; bp[o + c] = clamp((out / 255 - 0.62) * 255 * 1.6, 0, 255);
+    }
+    px[o + 3] = 255; bp[o + 3] = 255;
+  }
+  lowCtx.putImageData(img, 0, 0); blmCtx.putImageData(blmImg, 0, 0);
+}
+
+/* ---------- tela: pontos, brilho ---------- */
+const cv = $("cv"), ctx = cv.getContext("2d");
+let cell = 4, dotPat = null;
+function layout() {
+  const dpr = window.devicePixelRatio || 1, cssW = cv.clientWidth || 400;
+  cell = Math.max(3, Math.round(cssW * dpr / W));
+  cv.width = W * cell; cv.height = H * cell;
+  const m = document.createElement("canvas"); m.width = m.height = cell; const mc = m.getContext("2d"), id = mc.createImageData(cell, cell);
+  for (let y = 0; y < cell; y++) for (let x = 0; x < cell; x++) {
+    const d = Math.hypot(x - (cell - 1) / 2, y - (cell - 1) / 2), w = clamp((cell * 0.51 - d) / (cell * 0.225) + 0.5, 0.16, 1) * 255, o = (y * cell + x) * 4;
+    id.data[o] = id.data[o + 1] = id.data[o + 2] = w; id.data[o + 3] = 255; }
+  mc.putImageData(id, 0, 0); dotPat = ctx.createPattern(m, "repeat");
+}
+function draw() {
+  const w = cv.width, h = cv.height;
+  ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(lowCv, 0, 0, w, h);
+  ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = dotPat; ctx.fillRect(0, 0, w, h);
+  b1c.drawImage(blmCv, 0, 0, 68, 80); b2c.drawImage(b1, 0, 0, 34, 40);
+  ctx.globalCompositeOperation = "lighter"; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+  ctx.globalAlpha = 0.55; ctx.drawImage(b1, 0, 0, w, h); ctx.drawImage(b2, 0, 0, w, h);
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+}
+layout(); window.addEventListener("resize", () => { layout(); draw(); });
+
+/* ---------- música: a mesma lista de notas do vídeo ---------- */
+let AC = null, master, T0 = 0, soundOn = true, started = false, nextLoop = 1;
+function tone(m, when, vel, kind, pan) {
+  const f = 440 * Math.pow(2, (m - 69) / 12), bass = kind === "bass";
+  const parts = bass ? [[1, 1], [2, .45], [3, .2], [4, .1]] : [[1, 1], [2.76, .3], [5.4, .1]];
+  const tau = bass ? 1.8 : clamp(1.9 * Math.pow(262 / f, 0.3), 0.5, 2.4), att = bass ? 0.012 : 0.002;
+  const pn = AC.createStereoPanner ? AC.createStereoPanner() : null;
+  if (pn) { pn.pan.value = pan; pn.connect(master); }
+  for (const [ratio, amp] of parts) {
+    if (f * ratio >= 9000) continue;
+    const o = AC.createOscillator(), g = AC.createGain(), tp = tau / (0.6 + 0.4 * Math.sqrt(ratio));
+    o.type = "sine"; o.frequency.value = f * ratio;
+    g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(vel * amp * 0.16, when + att);
+    g.gain.setTargetAtTime(0, when + att, tp);
+    o.connect(g); g.connect(pn || master); o.start(when); o.stop(when + att + tp * 8);
+  }
+}
+function schedule(n, offset) {
+  const [t, m, , vel, kind] = n, pan = clamp((m - 55) / 45, 0, 1) * 0.5 + 0.25;
+  tone(m, T0 + t + offset, vel, kind, pan * 2 - 1);
+}
+const TUNE = META.notes.filter(n => n[0] >= 16.4);
+function setupAudio() {
+  const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
+  AC = new Ctx(); const comp = AC.createDynamicsCompressor(); comp.connect(AC.destination);
+  master = AC.createGain(); master.gain.value = 0.9;
+  const dry = AC.createGain(); dry.gain.value = 1;
+  const wet = AC.createGain(); wet.gain.value = 0.5; const conv = AC.createConvolver();
+  const len = Math.floor(AC.sampleRate * 1.8), ir = AC.createBuffer(2, len, AC.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / AC.sampleRate / 0.55) * (i / AC.sampleRate > 0.012 ? 1 : 0); }
+  conv.buffer = ir; master.connect(dry); master.connect(conv); conv.connect(wet); dry.connect(comp); wet.connect(comp);
+}
+function startAll() {
+  started = true;
+  try { setupAudio(); } catch (e) { AC = null; }
+  if (AC) { AC.resume && AC.resume(); T0 = AC.currentTime + 0.3; META.notes.forEach(n => schedule(n, 0));
+    setInterval(() => { while (T0 + 16.5 + 13.5 * nextLoop - AC.currentTime < 5) { TUNE.forEach(n => schedule(n, 13.5 * nextLoop)); nextLoop++; } }, 1000); }
+  else T0 = performance.now() / 1000 + 0.3;
+  $("go").classList.add("off"); $("hud").classList.add("on");
+  $("mSound").onclick = () => { soundOn = !soundOn; if (master) master.gain.value = soundOn ? 0.9 : 0; $("mSound").textContent = "som: " + (soundOn ? "ligado" : "desligado"); };
+}
+$("go").onclick = startAll;
+
+/* ---------- relógio ---------- */
+let lastDraw = -1, shown = 0;
+const FORCE = new URLSearchParams(location.search).has('t') ? +new URLSearchParams(location.search).get('t') : null;
+if (FORCE !== null) { started = true; $('go').classList.add('off'); $('hud').classList.add('on'); }
+const reveal = { eb: 21, sub: 24 };
+function tick() {
+  const now = AC ? AC.currentTime : performance.now() / 1000;
+  const t = FORCE !== null ? FORCE : (started ? Math.max(0, now - T0) : 0);
+  const stepT = Math.floor(t * 30);
+  if (stepT !== lastDraw) {
+    lastDraw = stepT;
+    const S = story(t); frame(t, S, pose(t)); draw();
+    if (started) $("hud").textContent = "bulbs " + S.bulbs + "/" + NB + " · fire " + S.ramp.toFixed(1) + " · snow " + S.snow;
+    chars.forEach((c, i) => { if (t >= 16.5 + i * 0.1) c.classList.add("on"); });
+    if (t >= reveal.eb) $("eb").classList.add("on");
+    if (t >= reveal.sub) $("sub").classList.add("on");
+    menuBtns.forEach((b, i) => { if (t >= 25 + i * 0.5) b.classList.add("on"); });
+  }
+  requestAnimationFrame(tick);
+}
+tick();
+})();
 </script>
 </body>
 </html>
